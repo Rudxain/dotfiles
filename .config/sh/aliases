@@ -47,8 +47,11 @@ alias nuke='rm -rf --'
 
 alias map='xargs -rn1'
 
+alias gr=grep
+
 # I don't need ripgrep, `hx` global-search and `g` are enough
-alias rgrep='grep -rIn --color'
+alias rgrep='grep -rI --color'
+alias rgrepn='grep -rIn --color'
 
 alias g=git
 
@@ -57,4 +60,4 @@ alias js='deno repl'
 alias py=python3
 # `math.pow` doesn't support modulo, but built-in `pow` does...
 # wtf
-alias calc='python3 -ic "p=pow;from math import *;from cmath import *; pow=p"'
+alias calc='python3 -ic "p=pow;from math import *;from cmath import *;pow=p"'

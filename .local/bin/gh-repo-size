@@ -19,7 +19,7 @@ for r in "$@"; do
 		continue;;
 	esac
 
-	if ! kilobytes="$(gh api "repos/$r" --jq .size --cache 1h)";
+	if ! kilobytes="$(gh api "repos/$r" --jq .size --cache 24h)";
 	then
 		printf 'error\t%s\n' "$r"
 		continue
