@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eufo pipefail
+IFS='
+'
+export LC_ALL=C.UTF-8
+
+set -- "${1:-}"
+
+if [ -z "$1" ]; then
+	git ls-files
+	exit
+fi
+
+case "$1" in
+	.*) set -- "*$1";;
+	*) set -- "*$1*";;
+esac
+
+#case "$1" in
+#	*[[:upper:]]*);;
+#	# FIXME: only for git, non-POSIX
+#	*) set -- ":(icase)$1";;
+#esac
+
+case "$1" in
+*/*)
+	git ls-files -- "$1";;
+*)
+	# TO-DO: use -z & xargs
+	git ls-files | while read -r line; do
+		# from Pure sh Bible
+	    basename=${line%"${line##*[!/]}"}
+	    basename=${basename##*/}
+
+		case $basename in
+		*"$1"*) printf '%s\n' $line;;
+		*);;
+		esac
+	done;;
+esac

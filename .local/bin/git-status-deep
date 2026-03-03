@@ -1,0 +1,32 @@
+#!/bin/sh
+set -euf
+IFS='
+'
+
+# Get data to make an informed decision before nuking a repo.
+# https://github.com/tj/git-extras/issues/1308
+
+printf '\n%s:\n' fsck
+git fsck --strict --no-dangling
+
+printf '\n\n%s:\n' reflog-ls
+git reflog list
+# no `show` per ref, because it'd be too big
+
+printf '\n\n%s:\n' branches
+git branch -vv || :
+printf '\n%s:\n' status-full
+git status --long \
+	--show-stash \
+	--untracked-files=normal \
+	--ignore-submodules=none \
+	--ignored
+
+printf '\n\n%s:\n' sparse-co
+git sparse-checkout list || :
+
+# ASK: check hooks? I don't use them (yet)
+
+printf '\n\n%s:\n' config
+# prettier than `config list --local`
+cat .git/config

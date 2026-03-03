@@ -19,7 +19,7 @@
 	helper =
 	helper = !gh auth git-credential
 [user]
-	name = Rudxain
+	name = Ricardo Fernández Serrata
 	email = 76864299+Rudxain@users.noreply.github.com
 	# NOTE: `config set commit.gpgSign true`
 	# in repos that I don't own
@@ -63,6 +63,8 @@
 	cas = commit -avS
 	l = log --oneline
 	lg = log --oneline --graph
+	# NOTE: status implies blob dl!
+	# use `--name-only` for non-shallow
 	ll = log --name-status
 	ls = log --stat
 	lp = log -p --color-words
@@ -95,14 +97,16 @@
 	push-force = push --force-with-lease
 	f = fetch
 	fa = fetch --all
+	gr = grep
+	grn = grep -n
 	greph = grep --break --heading
-	# useful for sparse
-	fd = "!f() { git ls-files | grep -e "$1"; }; f"
+	grepnh = grep -n --break --heading
 
 [init]
 	# solves racism across the entirety of space-time (/s):
 	# https://sfconservancy.org/news/2020/jun/23/gitbranchname
 	defaultBranch = main
+	defaultRefFormat = reftable
 
 [commit]
 	verbose = true
@@ -154,6 +158,3 @@
 [rerere]
 	enabled = true
 	# no `autoUpdate` because I want to review
-
-[grep]
-	lineNumber = true
